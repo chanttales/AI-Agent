@@ -48,3 +48,7 @@ tests/run.sh
 - The hook checks only the file just edited, so old hits elsewhere stay until you run `scripts/slop-check.sh` on the whole repo.
 - Other agents get the rules from `AGENTS.md` but not the hook; for them the CI job is the check. `install.sh` does not copy the workflow, so add the `slop-check.sh` step to the target project's own CI.
 - A pattern match is a reason to reread the line, not proof it was machine-written.
+
+## License
+
+MIT, see `LICENSE`.
