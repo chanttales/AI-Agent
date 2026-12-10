@@ -2,7 +2,7 @@
   "permissions": {
     "allow": [
       "Bash(scripts/slop-check.sh:*)",
-      "Bash(tests/slop-check.test.sh)"
+      "Bash(tests/run.sh)"
     ]
   },
   "hooks": {
@@ -12,7 +12,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/slop-check.sh >&2 || exit 2"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/slop-hook.sh"
           }
         ]
       }

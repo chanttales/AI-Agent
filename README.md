@@ -12,10 +12,11 @@ The aim is narrow: keep agent output from turning into slop, meaning text, UI or
 | `CLAUDE.md` | Imports `AGENTS.md` for Claude Code. |
 | `docs/research/ai-slop.md` | What the sources say about slop and which rules follow from it. |
 | `scripts/slop-check.sh` | Fails when a `.md`, `.txt`, `.sh`, `.py`, `.js`, `.ts`, `.tsx`, `.go` or `.html` file matches a pattern from `scripts/slop-patterns.txt`. Skips `docs/research/`, test fixtures, the pattern list and skill files, which quote the patterns on purpose. |
+| `scripts/slop-hook.sh` | Claude Code hook: runs `slop-check.sh` on the one file an `Edit` or `Write` changed. |
 | `scripts/slop-patterns.txt` | The banned wording, one extended regex per line. |
 | `tests/slop-check.test.sh` | Checks that the script flags bad text and passes clean text. |
 | `.claude/skills/slop-review/` | A review checklist Claude Code can run on a diff or document. |
-| `.claude/settings.json` | Runs `slop-check.sh` after each Claude Code `Edit` or `Write` and feeds any hit back to Claude. |
+| `.claude/settings.json` | Wires `slop-hook.sh` to every Claude Code `Edit` and `Write`; hits go back to Claude to rewrite. |
 
 ## Use it in a project
 
@@ -33,6 +34,6 @@ tests/slop-check.test.sh
 
 - `slop-check.sh` matches wording only. It cannot tell whether a number is invented or a button does nothing; the review skill asks those questions and checks them against the code.
 - The pattern list is English. Add patterns for other languages to `scripts/slop-patterns.txt`.
-- The hook scans the whole repo, not only the edited file. In an existing project, run `scripts/slop-check.sh` once and clear its hits first, or every edit will report them.
+- The hook checks only the file just edited, so old hits elsewhere stay until you run `scripts/slop-check.sh` on the whole repo.
 - Other agents get the rules from `AGENTS.md` but not the hook; run `scripts/slop-check.sh` in their workflow or CI.
 - A pattern match is a reason to reread the line, not proof it was machine-written.
