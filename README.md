@@ -15,7 +15,7 @@ The aim is narrow: keep agent output from turning into slop, meaning text, UI or
 | `scripts/install.sh` | Copies the workspace into another project without overwriting its files. |
 | `scripts/slop-hook.sh` | Claude Code hook: runs `slop-check.sh` on the one file an `Edit` or `Write` changed. |
 | `scripts/slop-patterns.txt` | The banned wording, one extended regex per line. |
-| `tests/` | `run.sh` runs every `*.test.sh`: slop-check flags slop, passes clean text and skips quoted patterns; the hook reacts only to slop. |
+| `tests/` | `run.sh` runs every `*.test.sh`: slop-check flags slop, passes clean text and skips quoted patterns; the hook reacts only to slop; every pattern is a valid regex that leaves clean text alone; `install.sh` copies a runnable workspace and never overwrites. |
 | `.claude/skills/slop-review/` | A review checklist Claude Code can run on a diff or document. |
 | `.claude/settings.json` | Wires `slop-hook.sh` to every Claude Code `Edit` and `Write`; hits go back to Claude to rewrite. |
 
