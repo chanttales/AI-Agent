@@ -12,6 +12,7 @@ The aim is narrow: keep agent output from turning into slop, meaning text, UI or
 | `CLAUDE.md` | Imports `AGENTS.md` for Claude Code. |
 | `docs/research/ai-slop.md` | What the sources say about slop and which rules follow from it. |
 | `scripts/slop-check.sh` | Fails when a `.md`, `.txt`, `.sh`, `.py`, `.js`, `.ts`, `.tsx`, `.go` or `.html` file matches a pattern from `scripts/slop-patterns.txt`. Skips `docs/research/`, test fixtures, the pattern list and skill files, which quote the patterns on purpose. |
+| `scripts/install.sh` | Copies the workspace into another project without overwriting its files. |
 | `scripts/slop-hook.sh` | Claude Code hook: runs `slop-check.sh` on the one file an `Edit` or `Write` changed. |
 | `scripts/slop-patterns.txt` | The banned wording, one extended regex per line. |
 | `tests/` | `run.sh` runs every `*.test.sh`: slop-check flags slop, passes clean text and skips quoted patterns; the hook reacts only to slop. |
@@ -20,7 +21,13 @@ The aim is narrow: keep agent output from turning into slop, meaning text, UI or
 
 ## Use it in a project
 
-Copy the files into the project root, then edit `AGENTS.md`: replace the "Project" section with what the project is, where things live, and the commands that prove a change works. Keep the file short; the research notes explain why.
+Install into an existing project. Files that already exist there are listed and left alone, so merge those by hand:
+
+```bash
+scripts/install.sh ../your-project
+```
+
+Then edit `AGENTS.md` in that project: replace the "Project" section with what the project is, where things live, and the commands that prove a change works. Keep the file short; the research notes explain why.
 
 ```bash
 scripts/slop-check.sh

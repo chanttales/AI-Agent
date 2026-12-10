@@ -10,11 +10,13 @@ This repo is a workspace template for coding agents. When you copy it into a rea
 scripts/slop-check.sh
 ```
 
+Then run the project's own tests and build. In this template repo that is:
+
 ```bash
 tests/run.sh
 ```
 
-Add the project's own test and build commands here.
+After `scripts/install.sh`, replace that block with the target project's commands.
 
 ## How to write here
 
