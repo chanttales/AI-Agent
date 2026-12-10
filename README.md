@@ -29,6 +29,10 @@ scripts/install.sh ../your-project
 
 Then edit `AGENTS.md` in that project: replace the "Project" section with what the project is, where things live, and the commands that prove a change works. Keep the file short; the research notes explain why.
 
+## Check this repo
+
+The same two commands run in GitHub Actions on every push and pull request (`.github/workflows/check.yml`).
+
 ```bash
 scripts/slop-check.sh
 ```
@@ -42,5 +46,5 @@ tests/run.sh
 - `slop-check.sh` matches wording only. It cannot tell whether a number is invented or a button does nothing; the review skill asks those questions and checks them against the code.
 - The pattern list is English. Add patterns for other languages to `scripts/slop-patterns.txt`.
 - The hook checks only the file just edited, so old hits elsewhere stay until you run `scripts/slop-check.sh` on the whole repo.
-- Other agents get the rules from `AGENTS.md` but not the hook; run `scripts/slop-check.sh` in their workflow or CI.
+- Other agents get the rules from `AGENTS.md` but not the hook; for them the CI job is the check. `install.sh` does not copy the workflow, so add the `slop-check.sh` step to the target project's own CI.
 - A pattern match is a reason to reread the line, not proof it was machine-written.
