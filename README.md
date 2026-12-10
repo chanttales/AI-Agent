@@ -14,7 +14,7 @@ The aim is narrow: keep agent output from turning into slop, meaning text, UI or
 | `scripts/slop-check.sh` | Fails when a `.md`, `.txt`, `.sh`, `.py`, `.js`, `.ts`, `.tsx`, `.go` or `.html` file matches a pattern from `scripts/slop-patterns.txt`. Skips `docs/research/`, test fixtures, the pattern list and skill files, which quote the patterns on purpose. |
 | `scripts/slop-hook.sh` | Claude Code hook: runs `slop-check.sh` on the one file an `Edit` or `Write` changed. |
 | `scripts/slop-patterns.txt` | The banned wording, one extended regex per line. |
-| `tests/slop-check.test.sh` | Checks that the script flags bad text and passes clean text. |
+| `tests/` | `run.sh` runs every `*.test.sh`: slop-check flags slop, passes clean text and skips quoted patterns; the hook reacts only to slop. |
 | `.claude/skills/slop-review/` | A review checklist Claude Code can run on a diff or document. |
 | `.claude/settings.json` | Wires `slop-hook.sh` to every Claude Code `Edit` and `Write`; hits go back to Claude to rewrite. |
 
@@ -27,7 +27,7 @@ scripts/slop-check.sh
 ```
 
 ```bash
-tests/slop-check.test.sh
+tests/run.sh
 ```
 
 ## Limits

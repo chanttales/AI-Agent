@@ -11,7 +11,7 @@ scripts/slop-check.sh
 ```
 
 ```bash
-tests/slop-check.test.sh
+tests/run.sh
 ```
 
 Add the project's own test and build commands here.
